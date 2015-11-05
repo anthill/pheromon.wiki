@@ -26,3 +26,16 @@ Here is a list of the routes available by anyone (Open-data):
 - `/measurements/sensor/raw` with arguments `ids`, `types`, `start` and `end`: get sensor measurements of a specified type without any processing.
 - `/measurements/place/raw` with arguments `ids`, `types`, `start` and `end`: get place measurements of a specified type without any processing.
 - `/allPlacesInfos` in `GET` get all places
+
+# Examples
+
+from the browser, get all the sensors:
+
+![pheromon api in the browser](https://docs.google.com/drawings/d/1McqJkmFt61f3Mur89SzFg_C3rtNbIiVk4dqWKlMBcSM/pub?w=932&h=497)
+
+and then get the latest raw measurements from on sensors:
+
+```
+$ curl -X POST -H "Content-Type: application/json"  -d '{"types":["wifi"],"sims":["89332401000001798152"]}' 'https://pheromon.ants.builders/measurements/sensors'
+[{"sim":"89332401000001798152","date":"2015-11-05T08:52:00.000Z","type":"wifi","entry":33,"value":[-85,-85,-83,-79,-76,-73,-72,-72,-70,-70,-69,-69,-67,-67,-66,-65,-63,-63,-63,-62,-61,-58,-57,-49,-42,-41,-38,-33,-31,-17,-1,-1,-1]}]
+```
