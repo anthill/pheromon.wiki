@@ -1,15 +1,11 @@
-Pheromon exposes by default a public API enabling anyone to get and reuse the open-data we are generating.
+Pheromon exposes, by default, a public API enabling anyone to get and reuse the open-data we are generating.
 
 # How to query the API
 
 The API uses different routes to answers the demands:
 
-- `GET` routes that can be queried directly from the browser by pasting the correct url:
-
-```
-
-```
-- `POST` routes that need json data from the client to answer. For these, either you write some code within your app or you can `curl` the proper urls:
+- `GET` routes that can be queried directly from the browser by pasting the correct url
+- `POST` routes that need json data from the client to be answered. For these, either you write some code within your app or you can `curl` the proper urls:
 
 ```
 curl -X POST -H "Content-Type: application/json"  -d '{"types":["wifi"],"sims":["89332401000001798152"]}' 'https://pheromon.ants.builders/measurements/sensors'
@@ -19,22 +15,14 @@ curl -X POST -H "Content-Type: application/json"  -d '{"types":["wifi"],"sims":[
 
 Here is a list of the routes available by anyone (Open-data):
 
-- `/sensor/get/:sim` in `GET`
-- `/place/get/:id` in `GET`
-- `/place/getAll` in `GET`
-- `/placeLatestMeasurement/:place/:type` in `GET`
-- `/placesLatestMeasurement/:type` in `GET`
-- `/sensorsLatestMeasurement/` in `POST`
-- `/measurements/places` in `POST`
-- `/measurements/sensors` in `POST`
-- `/measurements/sensor/raw` 
-        var sim = req.body.sim;
-        var type = req.body.type;
-        var start = req.body.start;
-        var end = req.body.end;
-- `/measurements/place/raw`
-        var place_id = req.body.place_id;
-        var type = req.body.type;
-        var start = req.body.start;
-        var end = req.body.end;
-- `/allPlacesInfos` in `GET`
+- `/sensor/get/:sim` in `GET`: knowing the id of a sensor, get all its info
+- `/place/get/:id` in `GET`: knowing the id of a place, get all its info
+- `/place/getAll` in `GET`: get all the sensors registered
+- `/placeLatestMeasurement/:place/:type` in `GET`: get latest measurement of one type for one place
+- `/placesLatestMeasurement/:type` in `GET`: get latest measurement of one type for all places
+- `/sensorsLatestMeasurement/` in `POST` with arguments `type`and `sims`: get latest measurement of one type for some sensors
+- `/measurements/places` in `POST` with arguments `ids`, `types`, `start` and `end`: get various measurements of various types for various place
+- `/measurements/sensors` in `POST` with arguments `ids`, `types`, `start` and `end`: get various measurements of various types for various sensors
+- `/measurements/sensor/raw` with arguments `ids`, `types`, `start` and `end`: get sensor measurements of a specified type without any processing.
+- `/measurements/place/raw` with arguments `ids`, `types`, `start` and `end`: get place measurements of a specified type without any processing.
+- `/allPlacesInfos` in `GET` get all places
