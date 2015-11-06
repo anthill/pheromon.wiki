@@ -17,7 +17,8 @@ Here is a list of the routes available by anyone (Open-data):
 
 - `/sensor/get/:sim` in `GET`: knowing the id of a sensor, get all its info
 - `/place/get/:id` in `GET`: knowing the id of a place, get all its info
-- `/place/getAll` in `GET`: get all the sensors registered
+- `/place/getAll` in `GET`: get all the places registered
+- `/sensor/getAll` in `GET`: get all the sensors registered (with their sim)
 - `/placeLatestMeasurement/:place/:type` in `GET`: get latest measurement of one type for one place
 - `/placesLatestMeasurement/:type` in `GET`: get latest measurement of one type for all places
 - `/sensorsLatestMeasurement/` in `POST` with arguments `type`and `sims`: get latest measurement of one type for some sensors
