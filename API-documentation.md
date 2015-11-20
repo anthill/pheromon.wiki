@@ -8,7 +8,7 @@ The API uses different routes to answers the demands:
 - `POST` routes that need json data from the client to be answered. For these, either you write some code within your app or you can `curl` the proper urls:
 
 ```
-curl -X POST -H "Content-Type: application/json"  -d '{"types":["wifi"],"sims":["89332401000001798152"]}' 'https://pheromon.ants.builders/measurements/sensors'
+curl -X POST -H "Content-Type: application/json"  -d '{"types":["wifi"],"sims":["XXX"]}' 'https://pheromon.ants.builders/measurements/sensors'
 ```
 
 # Public routes
