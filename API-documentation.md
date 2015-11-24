@@ -19,7 +19,7 @@ Here is a list of the routes available by anyone (Open-data):
 - `/placeLatestMeasurement/:place/:type` in `GET`: get latest measurement of one type for one place
 - `/placesLatestMeasurement/:type` in `GET`: get latest measurement of one type for all places
 - `/measurements/places` in `GET` with arguments `ids`, `types`, `start` and `end`: get various measurements of various types for various places
-- `/measurements/place/raw` with arguments `place_id`, `type`, `start` and `end`: get place measurements of a specified type without any processing.
+- `/measurements/place/raw` with arguments `id`, `type`, `start` and `end`: get place measurements of a specified type without any processing.
 - `/allPlacesInfos` in `GET` get all places
 
 # Examples
