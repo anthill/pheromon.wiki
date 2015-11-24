@@ -5,27 +5,21 @@ Pheromon exposes, by default, a public API enabling anyone to get and reuse the 
 The API uses different routes to answers the demands:
 
 - `GET` routes that can be queried directly from the browser by pasting the correct url
-- `POST` routes that need json data from the client to be answered. For these, either you write some code within your app or you can `curl` the proper urls:
-
 ```
-curl -X POST -H "Content-Type: application/json"  -d '{"types":["wifi"],"sims":["XXX"]}' 'https://pheromon.ants.builders/measurements/sensors'
+https://pheromon.ants.builders/measurements/places?ids=1,2&types=bluetooth,wifi
 ```
 
 # Public routes
 
 Here is a list of the routes available by anyone (Open-data):
 
-- `/sensor/get/:sim` in `GET`: knowing the id of a sensor, get all its info
 - `/place/get/:id` in `GET`: knowing the id of a place, get all its info
 - `/place/getAll` in `GET`: get all the places registered
 - `/sensor/getAll` in `GET`: get all the sensors registered (with their sim)
 - `/placeLatestMeasurement/:place/:type` in `GET`: get latest measurement of one type for one place
 - `/placesLatestMeasurement/:type` in `GET`: get latest measurement of one type for all places
-- `/sensorsLatestMeasurement/` in `POST` with arguments `type`and `sims`: get latest measurement of one type for some sensors
-- `/measurements/places` in `POST` with arguments `ids`, `types`, `start` and `end`: get various measurements of various types for various place
-- `/measurements/sensors` in `POST` with arguments `ids`, `types`, `start` and `end`: get various measurements of various types for various sensors
-- `/measurements/sensor/raw` with arguments `ids`, `types`, `start` and `end`: get sensor measurements of a specified type without any processing.
-- `/measurements/place/raw` with arguments `ids`, `types`, `start` and `end`: get place measurements of a specified type without any processing.
+- `/measurements/places` in `GET` with arguments `ids`, `types`, `start` and `end`: get various measurements of various types for various places
+- `/measurements/place/raw` with arguments `place_id`, `type`, `start` and `end`: get place measurements of a specified type without any processing.
 - `/allPlacesInfos` in `GET` get all places
 
 # Examples
