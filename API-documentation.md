@@ -15,7 +15,6 @@ Here is a list of the routes available by anyone (Open-data):
 
 - `/place/get/:id` in `GET`: knowing the id of a place, get all its info
 - `/place/getAll` in `GET`: get all the places registered
-- `/sensor/getAll` in `GET`: get all the sensors registered (with their sim)
 - `/placeLatestMeasurement/:place/:type` in `GET`: get latest measurement of one type for one place
 - `/placesLatestMeasurement/:type` in `GET`: get latest measurement of one type for all places
 - `/measurements/places` in `GET` with arguments `ids`, `types`, `start` and `end`: get various measurements of various types for various places
@@ -24,6 +23,6 @@ Here is a list of the routes available by anyone (Open-data):
 
 # Examples
 
-from the browser, get all the sensors:
+from the browser, get all the places:
 
 ![pheromon api in the browser](https://docs.google.com/drawings/d/1McqJkmFt61f3Mur89SzFg_C3rtNbIiVk4dqWKlMBcSM/pub?w=932&h=497)
