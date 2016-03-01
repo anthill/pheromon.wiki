@@ -6,7 +6,7 @@ The API uses different routes to answers the demands:
 
 - `GET` routes that can be queried directly from the browser by pasting the correct url
 ```
-https://pheromon.ants.builders/measurements/places?ids=1,2&types=bluetooth,wifi
+https://pheromon.ants.builders/measurements/places?ids=19&types=wifi&start=2016-01-04&end=2016-01-05
 ```
 
 # Public routes
